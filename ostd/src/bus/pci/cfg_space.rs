@@ -19,7 +19,10 @@ use crate::{
     },
 };
 
+*/
+
 /// Offset in PCI device's common configuration space(Not the PCI bridge).
+#[verus_verify]
 #[repr(u16)]
 pub enum PciDeviceCommonCfgOffset {
     /// Vendor ID
@@ -74,6 +77,7 @@ pub enum PciDeviceCommonCfgOffset {
     MaxLatency = 0x3F,
 }
 
+/*
 bitflags::bitflags! {
     /// PCI device common config space command register.
     pub struct Command: u16 {
