@@ -66,14 +66,33 @@ pub struct UserContext {
     exception: Option<CpuException>,
 }
 
-impl Default for UserContext {
-    fn default() -> Self {
-        // RFLAGS bit 1 is reserved, and Linux always sets it to 1 on x86.
-        // Set the interrupt flag to enable the reception of external interrupts in user mode.
-        // Set the ID flag to indicate that the CPU supports the CPUID instruction.
-        const USER_MODE_INITIAL_RFLAGS: usize =
-            (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize;
+// RFLAGS bit 1 is reserved, and Linux always sets it to 1 on x86.
+// Set the interrupt flag to enable the reception of external interrupts in user mode.
+// Set the ID flag to indicate that the CPU supports the CPUID instruction.
+/*
+ * Verus cannot translate the external RFlags constants or bits() method.
+ * Origin Rust: const USER_MODE_INITIAL_RFLAGS: usize =
+ *     (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize;
+ */
+#[verus_verify]
+const USER_MODE_INITIAL_RFLAGS: usize = 0x20_0202;
 
+crate::const_assert!(
+    USER_MODE_INITIAL_RFLAGS
+        == (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize
+);
+
+#[verus_verify]
+impl Default for UserContext {
+    #[verus_spec(ret =>
+        ensures
+            ret.general_regs_spec() == GeneralRegs::default_spec(),
+            ret.rflags_spec() == 0x20_0202,
+            ret.trap_number_spec() == 0,
+            ret.trap_error_code_spec() == 0,
+            ret.exception_spec() is None,
+    )]
+    fn default() -> Self {
         Self {
             user_context: RawUserContext {
                 general: GeneralRegs::default(),
@@ -90,7 +109,7 @@ impl Default for UserContext {
 #[verus_verify]
 #[expect(missing_docs)]
 #[repr(C)]
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct GeneralRegs {
     pub rax: usize,
     pub rbx: usize,
@@ -111,7 +130,61 @@ pub struct GeneralRegs {
     pub rip: usize,
 }
 
+/*
+ * Verus does not infer a result contract for the derived Default impl.
+ * Origin Rust: #[derive(Default)]
+ */
+#[verus_verify]
+impl Default for GeneralRegs {
+    #[verus_spec(returns Self::default_spec())]
+    fn default() -> Self {
+        Self {
+            rax: 0,
+            rbx: 0,
+            rcx: 0,
+            rdx: 0,
+            rsi: 0,
+            rdi: 0,
+            rbp: 0,
+            rsp: 0,
+            r8: 0,
+            r9: 0,
+            r10: 0,
+            r11: 0,
+            r12: 0,
+            r13: 0,
+            r14: 0,
+            r15: 0,
+            rip: 0,
+        }
+    }
+}
+
 verus! {
+
+impl GeneralRegs {
+    pub open spec fn default_spec() -> Self {
+        Self {
+            rax: 0,
+            rbx: 0,
+            rcx: 0,
+            rdx: 0,
+            rsi: 0,
+            rdi: 0,
+            rbp: 0,
+            rsp: 0,
+            r8: 0,
+            r9: 0,
+            r10: 0,
+            r11: 0,
+            r12: 0,
+            r13: 0,
+            r14: 0,
+            r15: 0,
+            rip: 0,
+        }
+    }
+}
 
 global layout GeneralRegs is size == 136, align == 8;
 
