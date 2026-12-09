@@ -66,22 +66,6 @@ pub struct UserContext {
     exception: Option<CpuException>,
 }
 
-// RFLAGS bit 1 is reserved, and Linux always sets it to 1 on x86.
-// Set the interrupt flag to enable the reception of external interrupts in user mode.
-// Set the ID flag to indicate that the CPU supports the CPUID instruction.
-/*
- * Verus cannot translate the external RFlags constants or bits() method.
- * Origin Rust: const USER_MODE_INITIAL_RFLAGS: usize =
- *     (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize;
- */
-#[verus_verify]
-const USER_MODE_INITIAL_RFLAGS: usize = 0x20_0202;
-
-crate::const_assert!(
-    USER_MODE_INITIAL_RFLAGS
-        == (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize
-);
-
 #[verus_verify]
 impl Default for UserContext {
     #[verus_spec(ret =>
@@ -93,6 +77,18 @@ impl Default for UserContext {
             ret.exception_spec() is None,
     )]
     fn default() -> Self {
+        // RFLAGS bit 1 is reserved, and Linux always sets it to 1 on x86.
+        // Set the interrupt flag to enable the reception of external interrupts in user mode.
+        // Set the ID flag to indicate that the CPU supports the CPUID instruction.
+        #[verus_spec(ensures USER_MODE_INITIAL_RFLAGS == 0x20_0202)]
+        const USER_MODE_INITIAL_RFLAGS: usize = {
+            proof! {
+                assert((1usize << 1) | ((0x200u64 | 0x20_0000u64) as usize)
+                    == 0x20_0202) by (bit_vector);
+            }
+            (1 << 1) | (RFlags::INTERRUPT_FLAG.bits() | RFlags::ID.bits()) as usize
+        };
+
         Self {
             user_context: RawUserContext {
                 general: GeneralRegs::default(),
