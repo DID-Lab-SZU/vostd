@@ -406,8 +406,9 @@ impl Default for VcpuDescTable {
     }
 }
 
-/*/// Guest MSR state that is not already stored in [`VcpuSregs`].
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+/// Guest MSR state that is not already stored in [`VcpuSregs`].
+#[verus_verify]
+#[derive(StructuralEq, Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct VcpuMsrs {
     /// The page attribute table.
     pub pat: u64,
@@ -434,15 +435,17 @@ pub struct VcpuMsrs {
 }
 
 /// A guest external interrupt.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[verus_verify]
+#[derive(StructuralEq, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct GuestInterrupt {
     /// The interrupt vector, in the range 32 through 255.
     pub vector: u8,
 }
 
 /// An instant on the guest's TSC timeline.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[verus_verify]
+#[derive(StructuralEq, Clone, Copy, Debug, Eq, PartialEq)]
 pub struct GuestTimerInstant {
     /// The timestamp-counter value.
     pub tsc: u64,
-}*/
+}

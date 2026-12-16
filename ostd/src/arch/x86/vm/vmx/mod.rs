@@ -4,10 +4,10 @@ use vstd::prelude::*;
 
 /*pub(super) mod context_switch;
 mod instructions;
-pub(super) mod invept;
+pub(super) mod invept;*/
 pub(super) mod vmcs;
 
-use x86::msr::{
+/*use x86::msr::{
     IA32_FEATURE_CONTROL, IA32_VMX_BASIC, IA32_VMX_CR0_FIXED0, IA32_VMX_CR0_FIXED1,
     IA32_VMX_CR4_FIXED0, IA32_VMX_CR4_FIXED1, rdmsr, wrmsr,
 };

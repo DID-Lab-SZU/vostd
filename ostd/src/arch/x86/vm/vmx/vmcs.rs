@@ -1,42 +1,50 @@
 // SPDX-License-Identifier: MPL-2.0
-use alloc::collections::BTreeMap;
+use vstd::prelude::*;
+
+/*use alloc::collections::BTreeMap;*/
 use core::{
-    cell::{RefCell, RefMut},
-    sync::atomic::{AtomicBool, Ordering},
+    /*cell::{RefCell, RefMut},*/
+    sync::atomic::{AtomicBool /*, Ordering*/},
 };
 
-use x86::{
+/*use x86::{
     msr::{IA32_VMX_BASIC, rdmsr},
     vmx::vmcs::ro,
 };
 
-use super::{VmxGuard, context_switch, instructions};
+use super::{VmxGuard, context_switch, instructions};*/
 use crate::{
-    Error,
-    cpu::{CpuId, CpuSet, PinCurrentCpu},
-    cpu_local,
-    irq::{self, DisabledLocalIrqGuard},
-    mm::{Frame, FrameAllocOptions, paddr_to_vaddr},
-    prelude::*,
-    sync::{LocalIrqDisabled, PreemptDisabled, SpinLock, SpinLockGuard},
-    task::{self, atomic_mode::AsAtomicModeGuard},
+    /*Error,*/
+    cpu::{CpuId /*, CpuSet, PinCurrentCpu*/},
+    /*cpu_local,
+    irq::{self, DisabledLocalIrqGuard},*/
+    mm::{Frame /*, FrameAllocOptions, paddr_to_vaddr*/},
+    /*prelude::*,*/
+    sync::{/*LocalIrqDisabled,*/ PreemptDisabled, SpinLock /*, SpinLockGuard*/},
+    /*task::{self, atomic_mode::AsAtomicModeGuard},*/
 };
 
 /// A reference-counted VMCS.
+#[verus_verify]
 pub(in crate::arch::vm) type Vmcs = Frame<VmcsRegionMeta>;
 
+#[verus_verify]
 pub(in crate::arch::vm) struct VmcsRegionMeta {
-    state: SpinLock<VmcsState>,
+    /* VOSTD's SpinLock requires its original default guard to be explicit.
+     * Origin Rust: state: SpinLock<VmcsState>,
+     */
+    state: SpinLock<VmcsState, PreemptDisabled>,
     is_launched: AtomicBool,
 }
-crate::impl_frame_meta_for!(VmcsRegionMeta);
+/*crate::impl_frame_meta_for!(VmcsRegionMeta);*/
 
+#[verus_verify]
 struct VmcsState {
     active_cpu: Option<CpuId>,
     are_fixed_fields_initialized: bool,
 }
 
-impl Vmcs {
+/*impl Vmcs {
     /// Allocates an inactive VMCS.
     pub(in crate::arch::vm) fn new(_vmx_guard: &VmxGuard) -> Result<Self> {
         // SAFETY: `_vmx_guard` guarantees VMX support on every CPU.
@@ -425,4 +433,4 @@ mod test {
         drop(second);
         drop(preempt_guard);
     }
-}
+}*/
