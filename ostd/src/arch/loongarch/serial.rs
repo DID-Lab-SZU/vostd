@@ -19,6 +19,7 @@ use crate::{
 pub static SERIAL_PORT: Once<SpinLock<Ns16550aUart<SerialAccess>, LocalIrqDisabled>> = Once::new();
 
 /// Access to serial registers via I/O memory in LoongArch.
+#[verus_verify]
 pub struct SerialAccess {
     base: *mut u8,
 }
@@ -36,17 +37,32 @@ impl SerialAccess {
     }
 }
 
+verus! {
+
+/// The device-facing model of the register file.
+///
+/// The device is the trusted boundary of the driver: [`Ns16550aAccess::reg`] is
+/// uninterpreted, and the MMIO accesses are trusted to be the only operations that
+/// observe and update it.
 impl Ns16550aAccess for SerialAccess {
+    /// The MMIO-backed register file is uninterpreted: the device decides what a read returns
+    /// and what a write means, so the model has no definition in terms of the memory state.
+    uninterp spec fn reg(&self, reg: Ns16550aRegister) -> u8;
+
+    #[verifier::external_body]
     fn read(&self, reg: Ns16550aRegister) -> u8 {
         // SAFETY: `self.base + reg` is a valid register of the serial port.
         unsafe { read_once(self.base.add(reg as usize)) }
     }
 
+    #[verifier::external_body]
     fn write(&mut self, reg: Ns16550aRegister, val: u8) {
         // SAFETY: `self.base + reg` is a valid register of the serial port.
         unsafe { write_once(self.base.add(reg as usize), val) }
     }
 }
+
+} // verus!
 
 /// Initializes the serial port.
 pub(crate) fn init(early_cmdline: &EarlyCmdline) {

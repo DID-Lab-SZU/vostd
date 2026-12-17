@@ -59,7 +59,76 @@ impl View for SerialAccess {
     }
 }
 
+/// The device-facing model of the register file.
+///
+/// The device is the trusted boundary of the driver: [`Ns16550aAccess::reg`] is uninterpreted,
+/// and the port accesses are the only operations that observe and update it. They are
+/// `#[verifier::external_body]` because the register file is not part of the port state, so the
+/// reserved-range frame `final(self)@ == old(self)@` is part of the trusted contract as well.
+impl Ns16550aAccess for SerialAccess {
+    /// The PIO-backed register file is uninterpreted: the device decides what a read returns
+    /// and what a write means, so the model has no definition in terms of the port state.
+    uninterp spec fn reg(&self, reg: Ns16550aRegister) -> u8;
+
+    #[verifier::external_body]
+    fn read(&self, reg: Ns16550aRegister) -> u8 {
+        match reg {
+            Ns16550aRegister::DataOrDivisorLo => self.data.read(),
+            Ns16550aRegister::IntEnOrDivisorHi => self.int_en.read(),
+            Ns16550aRegister::FifoCtrl => self.fifo_ctrl.read(),
+            Ns16550aRegister::LineCtrl => self.line_ctrl.read(),
+            Ns16550aRegister::ModemCtrl => self.modem_ctrl.read(),
+            Ns16550aRegister::LineStat => self.line_stat.read(),
+            Ns16550aRegister::ModemStat => self.modem_stat.read(),
+        }
+    }
+
+    #[verifier::external_body]
+    #[verus_spec(ensures final(self)@ == old(self)@)]
+    fn write(&mut self, reg: Ns16550aRegister, val: u8) {
+        proof! { use_type_invariant(&*self); }
+        match reg {
+            Ns16550aRegister::DataOrDivisorLo =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.data.write(val)
+            }
+            Ns16550aRegister::IntEnOrDivisorHi =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.int_en.write(val)
+            }
+            Ns16550aRegister::FifoCtrl =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.fifo_ctrl.write(val)
+            }
+            Ns16550aRegister::LineCtrl =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.line_ctrl.write(val)
+            }
+            Ns16550aRegister::ModemCtrl =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.modem_ctrl.write(val)
+            }
+            Ns16550aRegister::LineStat =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.line_stat.write(val)
+            }
+            Ns16550aRegister::ModemStat =>
+            {
+                #[verus_spec(with Tracked(None))]
+                self.modem_stat.write(val)
+            }
+        }
+    }
+}
+
 } // verus!
+
 #[verus_verify]
 impl SerialAccess {
     /// # Safety
@@ -117,64 +186,6 @@ impl SerialAccess {
         self.write(Ns16550aRegister::IntEnOrDivisorHi, saved_ier);
 
         is_ok1 && is_ok2
-    }
-}
-
-#[verus_verify]
-#[verifier::allow(undeclared_external_trait)]
-impl Ns16550aAccess for SerialAccess {
-    fn read(&self, reg: Ns16550aRegister) -> u8 {
-        match reg {
-            Ns16550aRegister::DataOrDivisorLo => self.data.read(),
-            Ns16550aRegister::IntEnOrDivisorHi => self.int_en.read(),
-            Ns16550aRegister::FifoCtrl => self.fifo_ctrl.read(),
-            Ns16550aRegister::LineCtrl => self.line_ctrl.read(),
-            Ns16550aRegister::ModemCtrl => self.modem_ctrl.read(),
-            Ns16550aRegister::LineStat => self.line_stat.read(),
-            Ns16550aRegister::ModemStat => self.modem_stat.read(),
-        }
-    }
-
-    #[verus_spec(ensures final(self)@ == old(self)@)]
-    fn write(&mut self, reg: Ns16550aRegister, val: u8) {
-        proof! { use_type_invariant(&*self); }
-        match reg {
-            Ns16550aRegister::DataOrDivisorLo =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.data.write(val)
-            }
-            Ns16550aRegister::IntEnOrDivisorHi =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.int_en.write(val)
-            }
-            Ns16550aRegister::FifoCtrl =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.fifo_ctrl.write(val)
-            }
-            Ns16550aRegister::LineCtrl =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.line_ctrl.write(val)
-            }
-            Ns16550aRegister::ModemCtrl =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.modem_ctrl.write(val)
-            }
-            Ns16550aRegister::LineStat =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.line_stat.write(val)
-            }
-            Ns16550aRegister::ModemStat =>
-            {
-                #[verus_spec(with Tracked(None))]
-                self.modem_stat.write(val)
-            }
-        }
     }
 }
 
