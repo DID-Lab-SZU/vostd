@@ -2,8 +2,8 @@
 //! Hardware virtualization support for x86.
 /*mod context;
 mod exit;
-pub(crate) mod guest_mode;
-pub(crate) mod memory;*/
+pub(crate) mod guest_mode;*/
+pub(crate) mod memory;
 mod types;
 mod vmcs;
 mod vmx;
