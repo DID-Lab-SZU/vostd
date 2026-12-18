@@ -133,7 +133,8 @@ closed spec fn prop_spec(&self) -> PageProperty {
             1 => CachePolicy::WriteCombining,
             4 => CachePolicy::Writethrough,
             5 => CachePolicy::WriteProtected,
-            _ => CachePolicy::Writeback,
+            6 => CachePolicy::Writeback,
+            _ => arbitrary(),
         },
         priv_flags: PrivFlags::from_bits(Self::decode_priv_flags_spec(self.0))->0,
     }
@@ -200,6 +201,9 @@ closed spec fn new_pt_spec(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
             self.prop(),
     )]
     fn prop(&self) -> PageProperty {
+        proof! {
+            lemma_ept_flag_bits();
+        }
         /* VOSTD carries `AVAIL1` in `PageFlags` rather than `PrivilegedPageFlags`.
          * Origin Rust:
          * | parse_flags!(self.0, PteFlags::AVAIL1, PrivFlags::AVAIL1);
@@ -259,6 +263,9 @@ closed spec fn new_pt_spec(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
             self.pt_flags(),
     )]
     fn pt_flags(&self) -> PageTableFlags {
+        proof! {
+            lemma_ept_flag_bits();
+        }
         let flags = parse_flags!(self.0, PteFlags::AVAIL1, PageTableFlags::AVAIL1)
             | parse_flags!(self.0, PteFlags::AVAIL2, PageTableFlags::AVAIL2);
         proof! {
@@ -291,6 +298,9 @@ closed spec fn new_pt_spec(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
             Self::new_page(paddr, _level, prop),
     )]
     fn new_page(paddr: Paddr, _level: PagingLevel, prop: PageProperty) -> Self {
+        proof! {
+            lemma_ept_flag_bits();
+        }
         /* VOSTD carries `AVAIL1` in `PageFlags` rather than `PrivilegedPageFlags`.
          * Origin Rust:
          * | parse_flags!(prop.priv_flags.bits(), PrivFlags::AVAIL1, PteFlags::AVAIL1);
@@ -361,6 +371,12 @@ closed spec fn new_pt_spec(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
                     dec_priv == ((((raw & 0x0020_0000_0000_0000usize) >> 53u32 << 0u32)
                         | ((raw & 0x0040_0000_0000_0000usize) >> 54u32 << 1u32)) as u8),
             ;
+            let res = Self(raw);
+            PageFlags::lemma_eq_from_bits(res.prop().flags, prop.flags.union(PageFlags::R));
+            PrivFlags::lemma_eq_from_bits(res.prop().priv_flags, prop.priv_flags);
+            if prop.flags.contains(PageFlags::R) {
+                PageFlags::lemma_eq_from_bits(res.prop().flags, prop.flags);
+            }
         }
 
         Self(paddr & Self::PHYS_MASK | flags)
@@ -382,6 +398,9 @@ closed spec fn new_pt_spec(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
             Self::new_pt(paddr, pt_flags),
     )]
     fn new_pt(paddr: Paddr, pt_flags: PageTableFlags) -> Self {
+        proof! {
+            lemma_ept_flag_bits();
+        }
         let flags =
             (PteFlags::PRESENT | PteFlags::READABLE | PteFlags::WRITABLE | PteFlags::EXECUTABLE)
                 .bits()
@@ -470,3 +489,92 @@ mod test {
         }
     }
 }*/
+
+// Auxiliary proof functions.
+verus! {
+
+proof fn lemma_ept_flag_bits()
+    ensures
+        PteFlags::READABLE.bits() == 0x1,
+        PteFlags::READABLE.bits().ilog2() == 0,
+        PteFlags::WRITABLE.bits() == 0x2,
+        PteFlags::WRITABLE.bits().ilog2() == 1,
+        PteFlags::EXECUTABLE.bits() == 0x4,
+        PteFlags::EXECUTABLE.bits().ilog2() == 2,
+        PteFlags::IGNORE_PAT.bits() == 0x40,
+        PteFlags::ACCESSED.bits() == 0x100,
+        PteFlags::ACCESSED.bits().ilog2() == 8,
+        PteFlags::DIRTY.bits() == 0x200,
+        PteFlags::DIRTY.bits().ilog2() == 9,
+        PteFlags::PRESENT.bits() == 0x800,
+        PteFlags::AVAIL2.bits() == 0x0010_0000_0000_0000,
+        PteFlags::AVAIL2.bits().ilog2() == 52,
+        PteFlags::USER.bits() == 0x0020_0000_0000_0000,
+        PteFlags::USER.bits().ilog2() == 53,
+        PteFlags::GLOBAL.bits() == 0x0040_0000_0000_0000,
+        PteFlags::GLOBAL.bits().ilog2() == 54,
+        PteFlags::AVAIL1.bits() == 0x0080_0000_0000_0000,
+        PteFlags::AVAIL1.bits().ilog2() == 55,
+        PageFlags::R.bits() == 0x1,
+        PageFlags::R.bits().ilog2() == 0,
+        PageFlags::W.bits() == 0x2,
+        PageFlags::W.bits().ilog2() == 1,
+        PageFlags::X.bits() == 0x4,
+        PageFlags::X.bits().ilog2() == 2,
+        PageFlags::ACCESSED.bits() == 0x8,
+        PageFlags::ACCESSED.bits().ilog2() == 3,
+        PageFlags::DIRTY.bits() == 0x10,
+        PageFlags::DIRTY.bits().ilog2() == 4,
+        PageFlags::AVAIL1.bits() == 0x40,
+        PageFlags::AVAIL1.bits().ilog2() == 6,
+        PageFlags::AVAIL2.bits() == 0x80,
+        PageFlags::AVAIL2.bits().ilog2() == 7,
+        PageFlags::all().bits() == 0xdf,
+        PrivFlags::USER.bits() == 0x1,
+        PrivFlags::USER.bits().ilog2() == 0,
+        PrivFlags::GLOBAL.bits() == 0x2,
+        PrivFlags::GLOBAL.bits().ilog2() == 1,
+        PrivFlags::all().bits() == 0x3,
+        PageTableFlags::AVAIL1.bits() == 0x40,
+        PageTableFlags::AVAIL1.bits().ilog2() == 6,
+        PageTableFlags::AVAIL2.bits() == 0x80,
+        PageTableFlags::AVAIL2.bits().ilog2() == 7,
+        PageTableFlags::all().bits() == 0xc0,
+{
+    broadcast use
+        PageFlags::lemma_consts,
+        PrivFlags::lemma_consts,
+        PteFlags::lemma_consts,
+        PageTableFlags::lemma_consts,
+    ;
+
+    assert(PteFlags::READABLE.bits() == 0x1) by (compute_only);
+    assert(PteFlags::WRITABLE.bits() == 0x2) by (compute_only);
+    assert(PteFlags::EXECUTABLE.bits() == 0x4) by (compute_only);
+    assert(PteFlags::IGNORE_PAT.bits() == 0x40) by (compute_only);
+    assert(PteFlags::ACCESSED.bits() == 0x100) by (compute_only);
+    assert(PteFlags::DIRTY.bits() == 0x200) by (compute_only);
+    assert(PteFlags::PRESENT.bits() == 0x800) by (compute_only);
+    assert(PteFlags::AVAIL2.bits() == 0x0010_0000_0000_0000) by (compute_only);
+    assert(PteFlags::USER.bits() == 0x0020_0000_0000_0000) by (compute_only);
+    assert(PteFlags::GLOBAL.bits() == 0x0040_0000_0000_0000) by (compute_only);
+    assert(PteFlags::AVAIL1.bits() == 0x0080_0000_0000_0000) by (compute_only);
+    lemma2_to64();
+    lemma2_to64_rest();
+    lemma_u8_ilog2_to8();
+    lemma_usize_pow2_ilog2(0);
+    lemma_usize_pow2_ilog2(1);
+    lemma_usize_pow2_ilog2(2);
+    lemma_usize_pow2_ilog2(8);
+    lemma_usize_pow2_ilog2(9);
+    lemma_usize_pow2_ilog2(52);
+    lemma_usize_pow2_ilog2(53);
+    lemma_usize_pow2_ilog2(54);
+    lemma_usize_pow2_ilog2(55);
+    assert((0u8 | 0x1u8 | 0x2u8 | 0x4u8 | 0x3u8 | 0x5u8 | 0x7u8 | 0x8u8 | 0x10u8 | 0x40u8 | 0x80u8)
+        == 0xdfu8) by (bit_vector);
+    assert((0u8 | 0x1u8 | 0x2u8 | 0u8) == 0x3u8) by (bit_vector);
+    assert((0u8 | 0x40u8 | 0x80u8) == 0xc0u8) by (bit_vector);
+}
+
+} // verus!
