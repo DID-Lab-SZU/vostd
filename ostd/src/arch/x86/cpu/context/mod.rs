@@ -264,6 +264,64 @@ pub enum CpuException {
     Reserved,
 }
 
+verus! {
+
+impl CpuException {
+    pub(in crate::arch) open spec fn decode_spec(
+        trap_num: usize,
+        error_code: usize,
+        page_fault_addr: Vaddr,
+    ) -> Option<Self>
+        recommends
+            trap_num == 14 ==> (error_code & PageFaultErrorCode::all().bits()) == error_code,
+    {
+        match trap_num {
+            0 => Some(Self::DivisionError),
+            1 => Some(Self::Debug),
+            2 => Some(Self::NonMaskableInterrupt),
+            3 => Some(Self::BreakPoint),
+            4 => Some(Self::Overflow),
+            5 => Some(Self::BoundRangeExceeded),
+            6 => Some(Self::InvalidOpcode),
+            7 => Some(Self::DeviceNotAvailable),
+            8 => Some(Self::DoubleFault),
+            9 => Some(Self::CoprocessorSegmentOverrun),
+            10 => Some(Self::InvalidTss(SelectorErrorCode::from_raw_spec(error_code))),
+            11 => Some(Self::SegmentNotPresent(SelectorErrorCode::from_raw_spec(error_code))),
+            12 => Some(Self::StackSegmentFault(SelectorErrorCode::from_raw_spec(error_code))),
+            13 => Some(
+                Self::GeneralProtectionFault(
+                    if error_code == 0 {
+                        None
+                    } else {
+                        Some(SelectorErrorCode::from_raw_spec(error_code))
+                    },
+                ),
+            ),
+            14 => Some(
+                Self::PageFault(
+                    RawPageFaultInfo {
+                        error_code: PageFaultErrorCode::from_bits(error_code)->Some_0,
+                        addr: page_fault_addr,
+                    },
+                ),
+            ),
+            16 => Some(Self::X87FloatingPointException),
+            17 => Some(Self::AlignmentCheck),
+            18 => Some(Self::MachineCheck),
+            19 => Some(Self::SIMDFloatingPointException),
+            20 => Some(Self::VirtualizationException),
+            21 => Some(Self::ControlProtectionException),
+            28 => Some(Self::HypervisorInjectionException),
+            29 => Some(Self::VMMCommunicationException),
+            30 => Some(Self::SecurityException),
+            15 | 22 | 23 | 24 | 25 | 26 | 27 | 31 => Some(Self::Reserved),
+            _ => None,
+        }
+    }
+}
+
+} // verus!
 #[verus_verify]
 impl CpuException {
     #[verus_spec(ret =>
@@ -390,61 +448,6 @@ impl View for SelectorErrorCode {
 impl SelectorErrorCode {
     pub(in crate::arch) closed spec fn from_raw_spec(raw: usize) -> Self {
         Self(raw)
-    }
-}
-
-impl CpuException {
-    pub(in crate::arch) open spec fn decode_spec(
-        trap_num: usize,
-        error_code: usize,
-        page_fault_addr: Vaddr,
-    ) -> Option<Self>
-        recommends
-            trap_num == 14 ==> PageFaultErrorCode::from_bits(error_code) is Some,
-    {
-        match trap_num {
-            0 => Some(Self::DivisionError),
-            1 => Some(Self::Debug),
-            2 => Some(Self::NonMaskableInterrupt),
-            3 => Some(Self::BreakPoint),
-            4 => Some(Self::Overflow),
-            5 => Some(Self::BoundRangeExceeded),
-            6 => Some(Self::InvalidOpcode),
-            7 => Some(Self::DeviceNotAvailable),
-            8 => Some(Self::DoubleFault),
-            9 => Some(Self::CoprocessorSegmentOverrun),
-            10 => Some(Self::InvalidTss(SelectorErrorCode::from_raw_spec(error_code))),
-            11 => Some(Self::SegmentNotPresent(SelectorErrorCode::from_raw_spec(error_code))),
-            12 => Some(Self::StackSegmentFault(SelectorErrorCode::from_raw_spec(error_code))),
-            13 => Some(
-                Self::GeneralProtectionFault(
-                    if error_code == 0 {
-                        None
-                    } else {
-                        Some(SelectorErrorCode::from_raw_spec(error_code))
-                    },
-                ),
-            ),
-            14 => Some(
-                Self::PageFault(
-                    RawPageFaultInfo {
-                        error_code: PageFaultErrorCode::from_bits(error_code)->Some_0,
-                        addr: page_fault_addr,
-                    },
-                ),
-            ),
-            16 => Some(Self::X87FloatingPointException),
-            17 => Some(Self::AlignmentCheck),
-            18 => Some(Self::MachineCheck),
-            19 => Some(Self::SIMDFloatingPointException),
-            20 => Some(Self::VirtualizationException),
-            21 => Some(Self::ControlProtectionException),
-            28 => Some(Self::HypervisorInjectionException),
-            29 => Some(Self::VMMCommunicationException),
-            30 => Some(Self::SecurityException),
-            15 | 22 | 23 | 24 | 25 | 26 | 27 | 31 => Some(Self::Reserved),
-            _ => None,
-        }
     }
 }
 
