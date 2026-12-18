@@ -8,6 +8,8 @@ pub mod btree;
 pub mod c_str;
 pub mod cmp;
 pub mod convert;
+#[cfg(target_arch = "aarch64")]
+mod fdt;
 pub mod fmt;
 pub mod ilog2;
 pub mod int_specs;
