@@ -1,18 +1,38 @@
 // SPDX-License-Identifier: MPL-2.0
+use vstd::prelude::*;
+
 use core::fmt::Debug;
 
 use bitflags::bitflags;
 
 /// Capability in IOMMU.
+#[verus_verify]
 pub(in crate::arch::iommu) struct Capability(u64);
 
+verus! {
+
+impl View for Capability {
+    type V = u64;
+
+    closed spec fn view(&self) -> u64 {
+        self.0
+    }
+}
+
+} // verus!
+#[verus_verify]
 impl Capability {
     /// Create Capability from `value`
+    #[verus_spec(ret => ensures ret@ == value, opens_invariants none no_unwind)]
     pub(in crate::arch::iommu) const fn new(value: u64) -> Self {
         Self(value)
     }
 
     /// Capability flags
+    #[verus_spec(ret =>
+        ensures ret.bits() == (self@ & CapabilityFlags::all().bits()),
+        returns CapabilityFlags::from_bits_truncate(self@),
+    )]
     const fn flags(&self) -> CapabilityFlags {
         CapabilityFlags::from_bits_truncate(self.0)
     }
@@ -22,16 +42,38 @@ impl Capability {
     ///
     /// Number of fault recording registers is computed as N+1, where N is the value
     /// reported in this field.
+    #[verus_spec(ret =>
+        ensures ret <= 255,
+        returns (self@ >> 40) & 0xff,
+        opens_invariants none
+        no_unwind
+    )]
     pub(in crate::arch::iommu) const fn fault_recording_number(&self) -> u64 {
         const NFR_MASK: u64 = 0xFF << 40;
+        proof! {
+            let raw = self.0;
+            assert(((raw & (0xffu64 << 40)) >> 40) == ((raw >> 40) & 0xffu64)
+                && ((raw >> 40) & 0xffu64) <= 255) by (bit_vector);
+        }
         (self.0 & NFR_MASK) >> 40
     }
 
     /// Maximum Address Mask Value, indicates the maximum supported value for them Address
     /// Mask (AM) field in the Invalidation Address register (IVA_REG), and IOTLB Invalidation
     /// Descriptor (iotlb_inv_dsc) used for invalidations of second-stage translation.
+    #[verus_spec(ret =>
+        ensures ret <= 63,
+        returns (self@ >> 48) & 0x3f,
+        opens_invariants none
+        no_unwind
+    )]
     const fn maximum_address_mask_value(&self) -> u64 {
         const MAMV_MASK: u64 = 0x3F << 48;
+        proof! {
+            let raw = self.0;
+            assert(((raw & (0x3fu64 << 48)) >> 48) == ((raw >> 48) & 0x3fu64)
+                && ((raw >> 48) & 0x3fu64) <= 63) by (bit_vector);
+        }
         (self.0 & MAMV_MASK) >> 48
     }
 
@@ -47,12 +89,26 @@ impl Capability {
     /// 6 => 16-bit domain-ids with support for up to 64K domains.
     /// 7 => Reserved.
     /// ```
+    #[verus_spec(ret =>
+        ensures ret <= 7,
+        returns self@ & 7,
+        opens_invariants none
+        no_unwind
+    )]
     const fn domain_support_number(&self) -> u64 {
         const ND_MASK: u64 = 0x7;
+        proof! {
+            let raw = self.0;
+            assert((raw & 7u64) <= 7) by (bit_vector);
+        }
         self.0 & ND_MASK
     }
 
     /// Supported Adjusted Guest Address Widths.
+    #[verus_spec(ret =>
+        ensures ret.bits() == ((self@ >> 8) & CapabilitySagaw::all().bits()),
+        returns CapabilitySagaw::from_bits_truncate(self@ >> 8),
+    )]
     pub(in crate::arch::iommu) const fn supported_adjusted_guest_address_widths(
         &self,
     ) -> CapabilitySagaw {
@@ -64,12 +120,27 @@ impl Capability {
     ///
     /// If the register base address is X, and the value reported in this field
     /// is Y, the address for the first fault recording register is calculated as X+(16*Y).
+    #[verus_spec(ret =>
+        ensures ret <= 1023,
+        returns (self@ >> 24) & 0x3ff,
+        opens_invariants none
+        no_unwind
+    )]
     pub(in crate::arch::iommu) const fn fault_recording_register_offset(&self) -> u64 {
         const FRO_MASK: u64 = 0x3FF << 24;
+        proof! {
+            let raw = self.0;
+            assert(((raw & (0x3ffu64 << 24)) >> 24) == ((raw >> 24) & 0x3ffu64)
+                && ((raw >> 24) & 0x3ffu64) <= 1023) by (bit_vector);
+        }
         (self.0 & FRO_MASK) >> 24
     }
 
     /// Second Stage Large Page Support.
+    #[verus_spec(ret =>
+        ensures ret.bits() == ((self@ >> 34) & CapabilitySslps::all().bits()),
+        returns CapabilitySslps::from_bits_truncate(self@ >> 34),
+    )]
     const fn second_stage_large_page_support(&self) -> CapabilitySslps {
         CapabilitySslps::from_bits_truncate(self.0 >> 34)
     }
@@ -77,8 +148,19 @@ impl Capability {
     /// Maximum Guest Address Width. The maximum guest physical address width supported
     /// by second-stage translation in remapping hardware.
     /// MGAW is computed as (N+1), where N is the valued reported in this field.
+    #[verus_spec(ret =>
+        ensures ret <= 63,
+        returns (self@ >> 16) & 0x3f,
+        opens_invariants none
+        no_unwind
+    )]
     const fn maximum_guest_address_width(&self) -> u64 {
         const MGAW_MASK: u64 = 0x3F << 16;
+        proof! {
+            let raw = self.0;
+            assert(((raw & (0x3fu64 << 16)) >> 16) == ((raw >> 16) & 0x3fu64)
+                && ((raw >> 16) & 0x3fu64) <= 63) by (bit_vector);
+        }
         (self.0 & MGAW_MASK) >> 16
     }
 }
