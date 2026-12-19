@@ -519,9 +519,6 @@ const EUEN_SXE: usize = 1 << 1;
 const EUEN_ASXE: usize = 1 << 2;
 
 /// Returns the EUEN bits for the floating-point and SIMD units supported by this CPU.
-///
-/// Without FP all units stay disabled. Otherwise LSX and LASX (CPUCFG.2 bits
-/// 6 and 7) map to EUEN bits 1 and 2. The ghost result records this read.
 #[verus_spec(units =>
     with -> features: Ghost<usize>,
     ensures
@@ -540,7 +537,6 @@ pub(in crate::arch) fn supported_fpu_units() -> usize {
 
     let config = loongArch64::cpu::CPUCFG::read(CPUCFG_FEATURES);
     proof! {
-        assert(CPUCFG_FEATURES == 2);
         assert(1usize << 0 == 1 && 1usize << 1 == 2 && 1usize << 2 == 4) by (bit_vector);
     }
     if !config.get_bit(FP_BIT) {

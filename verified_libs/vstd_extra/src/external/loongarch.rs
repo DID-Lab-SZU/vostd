@@ -1,6 +1,7 @@
 //! External specifications for the [`loongArch64` crate](https://crates.io/crates/loongArch64).
 use vstd::{prelude::*, std_specs::ops::BitOrSpec};
 
+use crate::bits::usize_bit_is_set;
 use core::ops::BitOr;
 use loongArch64::{
     cpu::CPUCFG,
@@ -13,7 +14,7 @@ use loongArch64::{
 
 verus! {
 
-/// The register bits of `loongArch64` 0.2.6's CPUCFG are private.
+/// [`CPUCFG`](https://docs.rs/loongArch64/0.2.6/loongArch64/cpu/struct.CPUCFG.html) keeps its register bits private.
 #[verifier::external_type_specification]
 #[verifier::external_body]
 pub struct ExCpuCfg(CPUCFG);
@@ -21,20 +22,20 @@ pub struct ExCpuCfg(CPUCFG);
 /// The raw value of one CPUCFG observation, not a global CPU feature set.
 pub uninterp spec fn cpucfg_bits(config: &CPUCFG) -> usize;
 
-/// [CPUCFG::read](https://docs.rs/loongArch64/0.2.6/loongArch64/cpu/struct.CPUCFG.html#method.read)
+/// [`CPUCFG::read`](https://docs.rs/loongArch64/0.2.6/loongArch64/cpu/struct.CPUCFG.html#method.read)
 /// may return an arbitrary word on each call.
 pub assume_specification[ CPUCFG::read ](index: usize) -> CPUCFG
     opens_invariants none
     no_unwind
 ;
 
-/// [CPUCFG::get_bit](https://docs.rs/loongArch64/0.2.6/loongArch64/cpu/struct.CPUCFG.html#method.get_bit)
+/// [`CPUCFG::get_bit`](https://docs.rs/loongArch64/0.2.6/loongArch64/cpu/struct.CPUCFG.html#method.get_bit)
 /// delegates to BitField on usize, which checks the bit index before shifting.
 pub assume_specification[ CPUCFG::get_bit ](config: &CPUCFG, index: usize) -> bool
     requires
         index < usize::BITS,
     returns
-        crate::bits::usize_bit_is_set(cpucfg_bits(config), index as int),
+        usize_bit_is_set(cpucfg_bits(config), index as int),
     opens_invariants none
     no_unwind when index < usize::BITS
 ;
