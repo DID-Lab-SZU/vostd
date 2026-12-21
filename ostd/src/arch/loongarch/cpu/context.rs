@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 //! CPU execution context control.
 use vstd::prelude::*;
-use vstd_extra::SpecAccessors;
+use vstd_extra::{SpecAccessors, external::loongarch::cpucfg_bits};
 
 use crate::mm::fault::TrapFrameApi;
 
@@ -510,12 +510,25 @@ pub struct FpuContext {
     registers: Option<Box<FpSimdRegisters>>,
 }
 
-const LOONGARCH_CSR_EUEN: usize = 0x2;
+const LOONGARCH_CSR_EUEN: usize = 0x2;*/
+#[verus_verify]
 const EUEN_FPE: usize = 1 << 0;
+#[verus_verify]
 const EUEN_SXE: usize = 1 << 1;
+#[verus_verify]
 const EUEN_ASXE: usize = 1 << 2;
 
 /// Returns the EUEN bits for the floating-point and SIMD units supported by this CPU.
+#[verus_spec(units =>
+    with -> features: Ghost<usize>,
+    ensures
+        units == 0 || units == 1 || units == 3 || units == 5 || units == 7,
+        units == if features@ & 1 == 0 {
+            0usize
+        } else {
+            1usize | ((features@ >> 5) & 6)
+        },
+)]
 pub(in crate::arch) fn supported_fpu_units() -> usize {
     const CPUCFG_FEATURES: usize = 2;
     const FP_BIT: usize = 0;
@@ -523,8 +536,12 @@ pub(in crate::arch) fn supported_fpu_units() -> usize {
     const LASX_BIT: usize = 7;
 
     let config = loongArch64::cpu::CPUCFG::read(CPUCFG_FEATURES);
+    proof! {
+        assert(1usize << 0 == 1 && 1usize << 1 == 2 && 1usize << 2 == 4) by (bit_vector);
+    }
     if !config.get_bit(FP_BIT) {
-        return 0;
+        return #[verus_spec(with |= Ghost(cpucfg_bits(&config)))]
+        0;
     }
 
     let mut units = EUEN_FPE;
@@ -534,10 +551,19 @@ pub(in crate::arch) fn supported_fpu_units() -> usize {
     if config.get_bit(LASX_BIT) {
         units |= EUEN_ASXE;
     }
+    proof! {
+        let bits = cpucfg_bits(&config);
+        assert(1usize | ((bits >> 5) & 6) == (1usize
+            | (if bits & (1usize << 6) != 0 { 2usize } else { 0usize })
+            | (if bits & (1usize << 7) != 0 { 4usize } else { 0usize }))) by (bit_vector);
+        assert(1usize | 2 == 3 && 1usize | 4 == 5 && 3usize | 4 == 7) by (bit_vector);
+        assert(1usize | 0 == 1 && 3usize | 0 == 3) by (bit_vector);
+    }
+    proof_with!(|= Ghost(cpucfg_bits(&config)));
     units
 }
 
-impl FpuContext {
+/*impl FpuContext {
     /// Creates a new FPU context.
     pub fn new() -> Self {
         Self {
