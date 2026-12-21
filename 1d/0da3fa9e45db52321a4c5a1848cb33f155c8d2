@@ -1,0 +1,71 @@
+.github/workflows/ci-irc11.yml
+  s_86f9b7a04d0ba7::t_19d2a89a6a34a0 54
+AGENTS.md
+  s_86f9b7a04d0ba7::t_e3392119c858d1 18-19,23
+Cargo.lock
+  s_86f9b7a04d0ba7::t_563563acfcb551 796,842
+Makefile
+  s_86f9b7a04d0ba7::t_c4d84baa6f8c18 1,18-28,31,34
+README.md
+  s_86f9b7a04d0ba7::t_b0ac21274a2d6a 67-68
+docs/coding-guidelines/README.md
+  s_86f9b7a04d0ba7::t_cee3f3e809cecc 53
+docs/coding-guidelines/maintainability.md
+  s_86f9b7a04d0ba7::t_5897ee1d77fde9 695-699,702-710,714-731
+ostd/specs/context.rs
+  s_86f9b7a04d0ba7::t_f9945902495cd8 16-19,42-45,93-95,101-104
+ostd/src/arch/arm/cpu/context.rs
+  s_86f9b7a04d0ba7::t_1fd87a6c2905e9 200
+ostd/src/arch/arm/mm/mod.rs
+  s_86f9b7a04d0ba7::t_d9903b2d8fd916 7,297,532-536
+ostd/src/arch/loongarch/cpu/context.rs
+  s_86f9b7a04d0ba7::t_c18d20e5026710 221
+ostd/src/arch/x86/cpu/cpuid.rs
+  s_86f9b7a04d0ba7::t_353855e4caf129 3,171-174,188-191,199,211-214,218,224-227,231-238,251-254
+ostd/src/arch/x86/cpu/extension.rs
+  s_86f9b7a04d0ba7::t_3e938e4b00a3f8 124-127,227-250,270-273
+ostd/src/arch/x86/kernel/kvm_clock.rs
+  s_86f9b7a04d0ba7::t_75fc57f30112d2 2-4,181-183,199-218,220-224,242-243,362
+ostd/src/arch/x86/kernel/mod.rs
+  s_86f9b7a04d0ba7::t_a9d30e2c5b3753 8
+ostd/src/arch/x86/vm/vmcs.rs
+  s_86f9b7a04d0ba7::t_0660ac08d9e623 4-9,11-13,19,22-24,29-30,32-34,36-37,506-521,529,533-534,538-542,551-552,556,605-615
+ostd/src/arch/x86/vm/vmx/mod.rs
+  s_86f9b7a04d0ba7::t_0a83529367ed11 86,90,95,380-381,386-396
+ostd/src/boot/memory_region.rs
+  s_86f9b7a04d0ba7::t_a8066bc892c5ea 12,944,947-953,955-956,958-960,962,965,974-975,978
+ostd/src/io/io_port/mod.rs
+  s_86f9b7a04d0ba7::t_11945b2d1cabb3 44
+ostd/src/log/logger.rs
+  s_86f9b7a04d0ba7::t_81d79a21cefe49 152
+ostd/src/mm/tlb.rs
+  s_86f9b7a04d0ba7::t_0f111da7c272d8 3-8,234-237,239-244,459-460
+verified_libs/vstd_extra/src/external/bool.rs
+  s_86f9b7a04d0ba7::t_ff88938922c9c7 1-20
+verified_libs/vstd_extra/src/external/int_specs.rs
+  s_86f9b7a04d0ba7::t_fe8ef9e48e89b9 2-7,61-75,100-108
+verified_libs/vstd_extra/src/external/log.rs
+  s_86f9b7a04d0ba7::t_0acea923f45430 50-52
+verified_libs/vstd_extra/src/external/mod.rs
+  s_86f9b7a04d0ba7::t_c64180aaf17990 7,23
+verified_libs/vstd_extra/src/external/option.rs
+  s_86f9b7a04d0ba7::t_b97a2c89b037c7 1-27
+verified_libs/vstd_extra/src/external/x86.rs
+  s_86f9b7a04d0ba7::t_6cc7b2be1727a4 6,8,17-18,23,95-114,177-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "1d0da3fa9e45db52321a4c5a1848cb33f155c8d2",
+  "prompts": {},
+  "sessions": {
+    "s_86f9b7a04d0ba7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29662-3a7d-7d23-9b0a-f724c86fb9d9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  }
+}

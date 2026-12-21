@@ -1,0 +1,305 @@
+.github/actions/pages/action.yml
+  s_86f9b7a04d0ba7::t_9831cf01aeabc2 34-37
+.github/actions/stats/action.yml
+  s_86f9b7a04d0ba7::t_980b2f2cf8bd60 38
+.github/workflows/ci-irc11.yml
+  s_86f9b7a04d0ba7::t_0af6ae8716f934 54
+.github/workflows/ci-upstream-verus.yml
+  s_86f9b7a04d0ba7::t_656ebf115f6bb2 37-38,91-100
+.github/workflows/ci.yml
+  s_86f9b7a04d0ba7::t_7ffeea63f91137 41,49-50
+.github/workflows/verus-update-test.yml
+  s_86f9b7a04d0ba7::t_414fa9510359b9 19-20
+AGENTS.md
+  s_86f9b7a04d0ba7::t_fa700e27a7a1fe 18-19,23
+Cargo.lock
+  s_86f9b7a04d0ba7::t_5ca96a739eaeb0 791,795,841,854-856,860,863,869-877
+Cargo.toml
+  s_86f9b7a04d0ba7::t_767e94df6009d4 15
+Makefile
+  s_86f9b7a04d0ba7::t_cf480a03ab04a5 1,10,12,18-28,31,34,40
+README.md
+  s_86f9b7a04d0ba7::t_6e06cced567881 24,67-68,71
+docs/coding-guidelines/README.md
+  s_86f9b7a04d0ba7::t_bee7bb9308cff9 53
+docs/coding-guidelines/maintainability.md
+  s_86f9b7a04d0ba7::t_16e91d4eb3142c 695-699,702-710,714-731
+dv/README.md
+  s_86f9b7a04d0ba7::t_b7c644d3e3360f 28-29
+dv/src/count.rs
+  s_86f9b7a04d0ba7::t_dc4af2fbd47079 202
+dv/src/verus.rs
+  s_86f9b7a04d0ba7::t_fdb814b8371d58 38,48
+ostd/Cargo.toml
+  s_86f9b7a04d0ba7::t_d5ab1d28f359ee 81-83
+ostd/libs/align_ext/src/lib.rs
+  s_86f9b7a04d0ba7::t_68eea0225c9b59 2,206,210-211,217-229,234-236,241-242,248-259,264-266
+ostd/libs/id-alloc/src/lib.rs
+  s_86f9b7a04d0ba7::t_955b07c201ddc8 7,11,15,374,376-385,388-389,394-398,400-403,409-412
+ostd/libs/linux-bzimage/setup/src/main.rs
+  s_86f9b7a04d0ba7::t_21da030045c313 23
+ostd/libs/linux-bzimage/setup/src/x86/amd64_efi/alloc.rs
+  s_86f9b7a04d0ba7::t_cb88c760c42611 2-4,26-38,45-60,63-69
+ostd/libs/linux-bzimage/setup/src/x86/amd64_efi/efi.rs
+  s_86f9b7a04d0ba7::t_2aa9af975e486e 2,4-12,27,120-179,181-183,186-195,197-203,210-235,241-250,254-259,265-269,271-275
+ostd/libs/ostd-pod/src/lib.rs
+  s_86f9b7a04d0ba7::t_29728b0add749b 108-110
+ostd/specs/arch/arm/mod.rs
+  s_86f9b7a04d0ba7::t_ff769bb5b7e53d 1-102
+ostd/specs/arch/mod.rs
+  s_86f9b7a04d0ba7::t_cac6ef59000a02 43-48,51-53
+ostd/specs/context.rs
+  s_86f9b7a04d0ba7::t_f9694870df367b 16-19,42-45,93-95,101-104
+ostd/specs/mm/tlb.rs
+  s_86f9b7a04d0ba7::t_09e70c872ac300 32,109,111-112
+ostd/specs/task/cpu_core.rs
+  s_86f9b7a04d0ba7::t_9d3474edc78c70 10,83,86-87
+ostd/src/arch/arm/boot/bsp_boot.S
+  s_86f9b7a04d0ba7::t_9b540a53999dbf 1-157
+ostd/src/arch/arm/boot/mod.rs
+  s_86f9b7a04d0ba7::t_40f815b1807a3b 1-159
+ostd/src/arch/arm/boot/smp.rs
+  s_86f9b7a04d0ba7::t_59b284e692a27b 1-15
+ostd/src/arch/arm/cpu/context.rs
+  s_86f9b7a04d0ba7::t_ba13a250a3a358 1-559
+ostd/src/arch/arm/cpu/fpu.S
+  s_86f9b7a04d0ba7::t_72bb532f66e0a4 1-48
+ostd/src/arch/arm/cpu/local.rs
+  s_86f9b7a04d0ba7::t_a3997807debd1b 1-16
+ostd/src/arch/arm/cpu/mod.rs
+  s_86f9b7a04d0ba7::t_8949507088a627 1-4
+ostd/src/arch/arm/device/io_port.rs
+  s_86f9b7a04d0ba7::t_e1b4c61dd92c1d 1-48
+ostd/src/arch/arm/device/mod.rs
+  s_86f9b7a04d0ba7::t_4f1d9ce4669a1d 1-3
+ostd/src/arch/arm/io/io_mem.rs
+  s_86f9b7a04d0ba7::t_848290d9ad9f7d 1-132
+ostd/src/arch/arm/io/mod.rs
+  s_86f9b7a04d0ba7::t_a296e5f96b8223 1-48
+ostd/src/arch/arm/iommu/mod.rs
+  s_86f9b7a04d0ba7::t_1fbb20255f0098 1-36
+ostd/src/arch/arm/irq/chip/gicv3.rs
+  s_86f9b7a04d0ba7::t_9e3359459f703e 1-603
+ostd/src/arch/arm/irq/chip/mod.rs
+  s_86f9b7a04d0ba7::t_a9fb0df0268fb1 1-130
+ostd/src/arch/arm/irq/ipi.rs
+  s_86f9b7a04d0ba7::t_de1cf2d35ece59 1-21
+ostd/src/arch/arm/irq/mod.rs
+  s_86f9b7a04d0ba7::t_50e7559072b91d 1-41
+ostd/src/arch/arm/irq/ops.rs
+  s_86f9b7a04d0ba7::t_0c6112b489ccb0 1-57
+ostd/src/arch/arm/irq/remapping.rs
+  s_86f9b7a04d0ba7::t_ae49bc6d4c7dea 1-24
+ostd/src/arch/arm/mm/atomic_cmpxchg_fallible.S
+  s_86f9b7a04d0ba7::t_4634d3b4e10148 1-33
+ostd/src/arch/arm/mm/atomic_load_fallible.S
+  s_86f9b7a04d0ba7::t_49a5d3c2eb800c 1-24
+ostd/src/arch/arm/mm/memcpy_fallible.S
+  s_86f9b7a04d0ba7::t_b16ca95a0a2279 1-33
+ostd/src/arch/arm/mm/memset_fallible.S
+  s_86f9b7a04d0ba7::t_ea6ede0abd8ad2 1-27
+ostd/src/arch/arm/mm/mod.rs
+  s_86f9b7a04d0ba7::t_3f1f59cd9f1a34 1-812
+ostd/src/arch/arm/mm/util.rs
+  s_86f9b7a04d0ba7::t_a7184b4eca61ed 1-26
+ostd/src/arch/arm/mod.rs
+  s_86f9b7a04d0ba7::t_745dd7c2862363 1-126
+ostd/src/arch/arm/power.rs
+  s_86f9b7a04d0ba7::t_1341ceb21f6fd0 1-103
+ostd/src/arch/arm/serial.rs
+  s_86f9b7a04d0ba7::t_46f77bfd77fc32 1-153
+ostd/src/arch/arm/task/mod.rs
+  s_86f9b7a04d0ba7::t_9b9b137a87c7aa 1-131
+ostd/src/arch/arm/task/switch.S
+  s_86f9b7a04d0ba7::t_9e61ef483878bd 1-41
+ostd/src/arch/arm/timer/mod.rs
+  s_86f9b7a04d0ba7::t_2f6d413078ebfe 1-140
+ostd/src/arch/arm/trap/mod.rs
+  s_86f9b7a04d0ba7::t_bebf27e042bc70 1-71
+ostd/src/arch/arm/trap/trap.S
+  s_86f9b7a04d0ba7::t_de10fe867fa71f 1-175
+ostd/src/arch/arm/trap/trap.rs
+  s_86f9b7a04d0ba7::t_24bc6495126922 1-145
+ostd/src/arch/loongarch/cpu/context.rs
+  s_86f9b7a04d0ba7::t_9fd33f9fc05a10 3-4,6-11,15-16,19-21,28,71,117,119-140,166-167,170,172,176,186-216,221,227-231,237-245,253,259-262,268-269,271-280,395-396,408-415,420-426,435-438,444,447,452,459-464,507,644
+ostd/src/arch/loongarch/cpu/mod.rs
+  s_86f9b7a04d0ba7::t_143fda43aa1bcf 4
+ostd/src/arch/loongarch/irq/chip/eiointc.rs
+  s_86f9b7a04d0ba7::t_a61d1c175d63f2 2-4,8,20,23,69,97-100,102-104
+ostd/src/arch/loongarch/irq/chip/mod.rs
+  s_86f9b7a04d0ba7::t_de1a34ad0478d3 2-4,12,14-20,38,43
+ostd/src/arch/loongarch/irq/mod.rs
+  s_86f9b7a04d0ba7::t_4efbc99cd7425a 3-6,16,18
+ostd/src/arch/loongarch/mod.rs
+  s_86f9b7a04d0ba7::t_66dee553bacc0e 6-7,16
+ostd/src/arch/loongarch/task/mod.rs
+  s_86f9b7a04d0ba7::t_cd44bdd970a71b 4,12,15
+ostd/src/arch/loongarch/trap/mod.rs
+  s_86f9b7a04d0ba7::t_20d0180b84cd67 6,9,13,133
+ostd/src/arch/loongarch/trap/trap.rs
+  s_86f9b7a04d0ba7::t_fe05142de82714 2,4,6-9,25,41,53-54,56-60,70,74,86,122
+ostd/src/arch/riscv/cpu/context.rs
+  s_86f9b7a04d0ba7::t_531b39c9fe0568 3,5-10,12-13,18-25,30,32,39,83,117-118,150,160-189,194,200-203,209-212,220,226-228,234-235,237-241,289-290,301-308,313-318,327-329,335,338,343,350-352,395,587
+ostd/src/arch/riscv/cpu/mod.rs
+  s_86f9b7a04d0ba7::t_928df4f922c2a6 4-5
+ostd/src/arch/riscv/mod.rs
+  s_86f9b7a04d0ba7::t_dd9393531fa5f8 5,7,16
+ostd/src/arch/riscv/task/mod.rs
+  s_86f9b7a04d0ba7::t_cf9db6e749e5c6 4,12,15
+ostd/src/arch/riscv/trap/mod.rs
+  s_86f9b7a04d0ba7::t_0f9d40140edbc5 6,9,13,119
+ostd/src/arch/riscv/trap/trap.rs
+  s_86f9b7a04d0ba7::t_96e7dc7e933541 18-20,25,27,38,65,80,92-93,95-99,109,111,123,167
+ostd/src/arch/x86/boot/mod.rs
+  s_86f9b7a04d0ba7::t_6eb58718ef5761 20,24,27-29,35,38,40-42,46,54,57,62,69,76,101,104,174
+ostd/src/arch/x86/boot/pvh/mod.rs
+  s_86f9b7a04d0ba7::t_c83689d619ea55 13-15,19,24-26,28,31,37,43,63,103-104,106,108,126,141-172,213-214,216,221,258-259,272,278,316,319,345
+ostd/src/arch/x86/cpu/context/mod.rs
+  s_86f9b7a04d0ba7::t_13954110f694d3 4-6,9,12-13,15-16,18,20,25,28,30,32,35,41,65-66,69,77,89,187,205,316-317,329-330,340,343-370,375,381-385,391-398,406,421-422,424-452,504-505,534,545,563-564,579,615-616,618-632,637-643,657,660,665,672-677,706
+ostd/src/arch/x86/cpu/cpuid.rs
+  s_86f9b7a04d0ba7::t_ea6a2f9d5b85c0 3,171-174,188-191,199,211-214,218,224-227,231-238,251-254
+ostd/src/arch/x86/cpu/extension.rs
+  s_86f9b7a04d0ba7::t_851064bedecbf9 124-127,227-250,270-273
+ostd/src/arch/x86/irq/chip/mod.rs
+  s_86f9b7a04d0ba7::t_b9c042ef8e4dbc 2,20,23-24,290
+ostd/src/arch/x86/irq/chip/pic.rs
+  s_86f9b7a04d0ba7::t_a3c4452c7c51d4 2-5,8,21,24-45,49-53,59,63,65,73-77,79,81,85-89,92,94,99,102,106,108,112,114,118,120,122
+ostd/src/arch/x86/irq/mod.rs
+  s_86f9b7a04d0ba7::t_aec5da84733739 10,12
+ostd/src/arch/x86/kernel/acpi/remapping.rs
+  s_86f9b7a04d0ba7::t_b3970c2094f1ac 20,31-32,34,50,53,66,68,74,77,89,91,97,100,114,117,128,130,154,157,167,169,175,178,190,192,198,201,209,211,224,227
+ostd/src/arch/x86/kernel/apic/xapic.rs
+  s_86f9b7a04d0ba7::t_4516654665a8e4 5,22,24
+ostd/src/arch/x86/kernel/kvm_clock.rs
+  s_86f9b7a04d0ba7::t_141ef33d83484b 2-4,181-183,199-218,220-224,242-243,362
+ostd/src/arch/x86/kernel/mod.rs
+  s_86f9b7a04d0ba7::t_0ea211db5c2af6 8
+ostd/src/arch/x86/mod.rs
+  s_86f9b7a04d0ba7::t_574bd4c790152a 7,20
+ostd/src/arch/x86/serial.rs
+  s_86f9b7a04d0ba7::t_2ffda6bb165a9d 6-7,38-44,72-73,140,142-176
+ostd/src/arch/x86/task/mod.rs
+  s_86f9b7a04d0ba7::t_37b6906da38367 6,14,17
+ostd/src/arch/x86/timer/mod.rs
+  s_86f9b7a04d0ba7::t_d25fbeaf3c0201 12,15-16
+ostd/src/arch/x86/timer/pit.rs
+  s_86f9b7a04d0ba7::t_f6659b48ed2af1 11-14,18,21,25-26,143-155,186-188,192-196,200-204,213-216,218,220,223,232
+ostd/src/arch/x86/trap/mod.rs
+  s_86f9b7a04d0ba7::t_1ff03e2b615b56 24-25,30,34,103-110,120-121
+ostd/src/arch/x86/vm/mod.rs
+  s_86f9b7a04d0ba7::t_87d18a3ef8c49a 3,6,10,15,18-19,21-22
+ostd/src/arch/x86/vm/types.rs
+  s_86f9b7a04d0ba7::t_14d62b80df1f4f 3-4,6,48,51-52,56-59,81-107,110,112,119,121,159-215,218-219,226-229,261-286,292,294,324-371,373,375,385-409,448
+ostd/src/arch/x86/vm/vmcs.rs
+  s_86f9b7a04d0ba7::t_e7bfcc8df5b9e8 3-10,12-13,19,22-23,27,29-30,33-34,36,40-41,44,46,53,56-57,65-73,76-79,378,380,382-398,409-423,427-430,441-499,503-519,521,529,533-534,538-542,551-552,556,604-615
+ostd/src/arch/x86/vm/vmx/mod.rs
+  s_86f9b7a04d0ba7::t_cffaeaafaa2fcd 3-5,86,90,95,378,380-381,386-397,462
+ostd/src/boot/memory_region.rs
+  s_86f9b7a04d0ba7::t_54d1ceffa9cb47 12,944,947-953,955-956,958-960,962,965,974-975,978,985,987-988,990,992-993,1035-1061,1063-1098,1122-1123,1131-1139,1141-1149,1157-1162,1166-1238
+ostd/src/boot/mod.rs
+  s_86f9b7a04d0ba7::t_fbc4d9b2e2b810 51
+ostd/src/cpu/mod.rs
+  s_86f9b7a04d0ba7::t_ee5ab6002a1af3 12-14,17
+ostd/src/io/io_mem/allocator.rs
+  s_86f9b7a04d0ba7::t_6e3d2cc5cf9353 9,21-22,29,35,40-41,46,54-58,62-65,69-74,82-91,111,116,118,155-158,168,171-174,343-350,352-355,359,376,381-383,424,435-483,489,501-504,508-515,519-522,527-530,534-541,545-548
+ostd/src/io/io_mem/mod.rs
+  s_86f9b7a04d0ba7::t_1900983994b7d3 8-11,13,66,71,75,96-122,141,143-163,167-168,170,172-173,180-183,187,194-200,231,247-249,256,309,483,492
+ostd/src/io/io_port/mod.rs
+  s_86f9b7a04d0ba7::t_63f685e098fc61 4-7,23-51,66,69,329-338,340-345,402,404-405,414
+ostd/src/io/mod.rs
+  s_86f9b7a04d0ba7::t_c336adc1cc2af5 23
+ostd/src/irq/guard.rs
+  s_86f9b7a04d0ba7::t_f55be6169b5913 4,41
+ostd/src/irq/level.rs
+  s_86f9b7a04d0ba7::t_966ff6ca3f9195 3-5,19-20,36,57,60-61,71,77-78,84,126
+ostd/src/irq/mod.rs
+  s_86f9b7a04d0ba7::t_84c88a8605c6e2 74-75,79-80
+ostd/src/lib.rs
+  s_86f9b7a04d0ba7::t_829ac5241c5b43 53-55,71-72,75
+ostd/src/log/bridge.rs
+  s_86f9b7a04d0ba7::t_b1b58c57f70375 3-4,8,13,16,18,44-45,56-72,85,88,90-91,100-101
+ostd/src/log/level.rs
+  s_86f9b7a04d0ba7::t_853155ffd9b220 3-9,49,71,76,91,119,143-183,187-188,194,211-212,228,231,233-234,245-246,257-258,265-266
+ostd/src/log/logger.rs
+  s_86f9b7a04d0ba7::t_932401d17b31a3 3-5,15,21,28,39-40,78,94-95,99,106,111-118,138-139,145-146,152,158-159,165-166,172-173,188,192,212,214,219-225,232
+ostd/src/log/mod.rs
+  s_86f9b7a04d0ba7::t_b858c7c5ead055 113-115,129
+ostd/src/mm/fault/mod.rs
+  s_86f9b7a04d0ba7::t_60982d1731762d 14-15,41-45,47-48,50-53,56-60,63-64
+ostd/src/mm/frame/linked_list.rs
+  s_86f9b7a04d0ba7::t_e9f7afe2fdbd54 1188,1192-1195
+ostd/src/mm/io.rs
+  s_86f9b7a04d0ba7::t_a4fa9e4f96ec0b 2277-2278
+ostd/src/mm/tlb.rs
+  s_86f9b7a04d0ba7::t_e870f9273b6cbf 3-8,234-237,239-244,459-460
+ostd/src/sync/mutex.rs
+  s_86f9b7a04d0ba7::t_365f79fb9e1ea4 70,134,179,198,200-203,205-207,254,260,274,280,297,310,316-318,321-323
+ostd/src/sync/rcu/non_null/mod.rs
+  s_86f9b7a04d0ba7::t_85044a844cb7c8 172,174
+ostd/src/sync/spin.rs
+  s_86f9b7a04d0ba7::t_e764a1385ff4a2 19,26,29,188,192,195,213,234,311-312,353-354,426,483-484,486,511-512,524,534-539,558-563,571,580,611-612
+ostd/src/user.rs
+  s_86f9b7a04d0ba7::t_11529db53c2913 3-4,6-13,15,17-20,23-27,32-33,35-36,39-43,46-50,53-57,60-64,67,72,76-87,91-93,95-97,107,110,115,127,129-130,133,139-143,151,160-186
+rust-toolchain.toml
+  s_86f9b7a04d0ba7::t_7f9196c0547ebe 17
+tools/mainline-rustdoc.patch
+  s_86f9b7a04d0ba7::t_a94eb988f91d95 274,277,285
+verified_libs/vstd_extra/Cargo.toml
+  s_86f9b7a04d0ba7::t_abbfbedb9b0cb5 18,22,31-37
+verified_libs/vstd_extra/README.md
+  s_86f9b7a04d0ba7::t_2e20cf92a1f9cd 1-6
+verified_libs/vstd_extra/macros/Cargo.toml
+  s_86f9b7a04d0ba7::t_ed2b4b43111654 1-15
+verified_libs/vstd_extra/macros/src/lib.rs
+  s_86f9b7a04d0ba7::t_0de4986cd01153 1-198
+verified_libs/vstd_extra/src/external/bitvec.rs
+  s_86f9b7a04d0ba7::t_dd34c9fe656180 1-2,5,7-8,10-11,13-16,18-24,26-32,35-41,43-44,46-49,52,57,59,61-62,64,67,74-79,81,83,85-88,94,96,99,101,104,106,108,111-113,115,117-119,121-124,128-130,133-134
+verified_libs/vstd_extra/src/external/bool.rs
+  s_86f9b7a04d0ba7::t_2c2070a6d64598 1-20
+verified_libs/vstd_extra/src/external/c_str.rs
+  s_86f9b7a04d0ba7::t_a01957e573119b 1-46
+verified_libs/vstd_extra/src/external/fmt.rs
+  s_86f9b7a04d0ba7::t_19c0aae7be0080 3,19-40
+verified_libs/vstd_extra/src/external/int_specs.rs
+  s_86f9b7a04d0ba7::t_c36d2823ececb3 2-7,61-75,100-108
+verified_libs/vstd_extra/src/external/iter.rs
+  s_86f9b7a04d0ba7::t_250aa01572ce45 9-13,111-154
+verified_libs/vstd_extra/src/external/log.rs
+  s_86f9b7a04d0ba7::t_ff6b8a6bc80657 1-120
+verified_libs/vstd_extra/src/external/loongarch.rs
+  s_86f9b7a04d0ba7::t_529464b67442e1 1-126
+verified_libs/vstd_extra/src/external/maybe_uninit.rs
+  s_86f9b7a04d0ba7::t_ca46726bb7aaf2 1-23
+verified_libs/vstd_extra/src/external/mod.rs
+  s_86f9b7a04d0ba7::t_bc16ed27c6897a 7,9,18-21,23,26-27,36-37,52-53
+verified_libs/vstd_extra/src/external/option.rs
+  s_86f9b7a04d0ba7::t_eb98d69c2f2303 1-27
+verified_libs/vstd_extra/src/external/riscv.rs
+  s_86f9b7a04d0ba7::t_21e3f42480460d 1-11
+verified_libs/vstd_extra/src/external/spin.rs
+  s_86f9b7a04d0ba7::t_67f069a2b58b11 39-45
+verified_libs/vstd_extra/src/external/uefi.rs
+  s_86f9b7a04d0ba7::t_7986196cb53eed 1-268
+verified_libs/vstd_extra/src/external/x86.rs
+  s_86f9b7a04d0ba7::t_1ab6bc51c31ac6 6,8,17-18,23,95-114,177-218
+verified_libs/vstd_extra/src/lib.rs
+  s_86f9b7a04d0ba7::t_81a8e6816c4039 19-20
+verified_libs/vstd_extra/src/prelude.rs
+  s_86f9b7a04d0ba7::t_09a4e411423f86 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "02e5a065849fc8476a9e1d8569df5f3a767642e9",
+  "prompts": {},
+  "sessions": {
+    "s_86f9b7a04d0ba7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29662-3a7d-7d23-9b0a-f724c86fb9d9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  }
+}
