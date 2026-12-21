@@ -1,0 +1,22 @@
+ostd/src/arch/x86/boot/linux_boot/mod.rs
+  s_d65f6d6e165ffe::t_f792073650755a 63-64,66-67,78-85,90,94-108,110-111,122-123,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a5592e308ffcbc99f33064a17bdbfb6a51867702",
+  "prompts": {},
+  "sessions": {
+    "s_d65f6d6e165ffe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29717-0175-7560-9804-5aa48b2c6d41",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f792073650755a": 3
+  }
+}
