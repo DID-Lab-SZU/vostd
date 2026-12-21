@@ -1,0 +1,22 @@
+ostd/src/arch/arm/cpu/context.rs
+  s_c03b4c3b4afb68::t_ca7695a9440441 149,199-202,274-278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "17c472ec5aced59d6e5edfafe2633f35a67fc7c9",
+  "prompts": {},
+  "sessions": {
+    "s_c03b4c3b4afb68": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2970a-c7d9-7731-be96-2c9e633c798f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_fb089a04f9d9e5": 3
+  }
+}
