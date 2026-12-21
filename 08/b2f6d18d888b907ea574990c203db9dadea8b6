@@ -1,0 +1,28 @@
+Cargo.toml
+  s_c76d9bfd73ac2f::t_37377f98c123e0 96
+Cargo.lock
+  s_c76d9bfd73ac2f::t_e65eb62152c5b9 712,714
+ostd/libs/linux-bzimage/setup/src/x86/mod.rs
+  s_c76d9bfd73ac2f::t_01ef17e2f7a8cc 11,13,21,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "08b2f6d18d888b907ea574990c203db9dadea8b6",
+  "prompts": {},
+  "sessions": {
+    "s_c76d9bfd73ac2f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29722-d712-7993-8b71-5e9daef3e2f1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1d20703baa9579": 2,
+    "t_37377f98c123e0": 2,
+    "t_62dc8158f9abdc": 2
+  }
+}
