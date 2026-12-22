@@ -1,0 +1,80 @@
+ostd/src/arch/x86/vm/vmx/instructions.rs
+  s_e4132656a035f2::t_1e7b0aad76b946 2-3,6,137,143-144,172-173,197,231
+ostd/src/arch/x86/vm/mod.rs
+  s_e4132656a035f2::t_14649bce350717 21-22
+  s_e4132656a035f2::t_439386149f254c 3-4,6,18-19
+ostd/src/arch/x86/vm/vmx/vmcs.rs
+  s_e4132656a035f2::t_9d1138c20ded2b 112,133,136
+  s_e4132656a035f2::t_1e7b0aad76b946 6-7,9,14-15,17-21,23-24,30,35,37,43,109,123,131,174,200,203,209,468
+  s_e4132656a035f2::t_87beeedc335d53 110-111,113-121,139-142,145-150,158-161,166-171
+  s_e4132656a035f2::t_e1600818d85bc0 2-3
+verified_libs/vstd_extra/src/external/mod.rs
+  s_e4132656a035f2::t_aea65768ef5c3b 68-70,72
+  s_e4132656a035f2::t_ff3a585f9a78ec 71
+verified_libs/vstd_extra/src/external/option.rs
+  s_e4132656a035f2::t_71e08466d36e5f 27-39
+ostd/src/arch/x86/vm/vmx/mod.rs
+  s_e4132656a035f2::t_1e7b0aad76b946 5,7
+  s_e4132656a035f2::t_255ac14489fd16 8,10
+verified_libs/vstd_extra/src/external/x86.rs
+  s_e4132656a035f2::t_71e08466d36e5f 9,207-208,210-225
+  s_e4132656a035f2::t_1e7b0aad76b946 35-64
+  s_e4132656a035f2::t_56e1f740289b9f 209
+  s_e4132656a035f2::t_5bf42486ff5758 226
+ostd/src/arch/x86/vm/guest_mode.rs
+  s_e4132656a035f2::t_d232161fd62b02 125,128,137-139,144,146-154,156-161,181,193,195-198,211-221
+  s_e4132656a035f2::t_2a52f2a457b874 17,34,37,122,162,199,231
+  s_e4132656a035f2::t_89d430059cfc71 15
+  s_e4132656a035f2::t_87beeedc335d53 6,20-21,23,28-30,32,84-85,87,117,126-127,130-133,136,140-143,145,155,168-171,177-180,191-192,194,206-209,223-226,278-307,312-313,315-330,343-346,348-355,357-371,373-397
+  s_e4132656a035f2::t_6f5a6fd7953bed 19
+  s_e4132656a035f2::t_e092f63b2a0eda 2-5,7-10,22,88-116,118-119,121,308-311,314,331-342,347,356,372
+ostd/src/arch/x86/vm/context.rs
+  s_e4132656a035f2::t_0c786d09af17b8 2-4,7,10-12,14,22,28,30,49,51,58-65,71,77-84,90,96-103,109-115,121,132,134,148,195-213
+ostd/src/arch/x86/vm/types.rs
+  s_e4132656a035f2::t_cdd5eba75ce1af 409-410,438,446,451
+ostd/src/sync/spin.rs
+  s_e4132656a035f2::t_182fddd96bb0c1 19,117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "e255df0882b16b4a15602f1ee503eea245e6d00c",
+  "prompts": {},
+  "sessions": {
+    "s_e4132656a035f2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bd6-8b0a-70d1-9f0b-13ce7eeaa6f4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14649bce350717": 2,
+    "t_1667c7f81d04e5": 3,
+    "t_1e7b0aad76b946": 8,
+    "t_2657df438af190": 2,
+    "t_2a52f2a457b874": 3,
+    "t_2b9c8530257998": 8,
+    "t_34a067d9a5f7e2": 4,
+    "t_37005f3c19d317": 5,
+    "t_56e1f740289b9f": 5,
+    "t_6f5a6fd7953bed": 3,
+    "t_71e08466d36e5f": 5,
+    "t_731a82dbefca1e": 2,
+    "t_87beeedc335d53": 8,
+    "t_894b96a3b62d80": 2,
+    "t_89d430059cfc71": 3,
+    "t_91b6e0bec2fa3e": 3,
+    "t_9d1138c20ded2b": 11,
+    "t_aea65768ef5c3b": 8,
+    "t_d232161fd62b02": 6,
+    "t_d86d577aac0f8c": 3,
+    "t_e792a6db3c44a7": 2,
+    "t_ec65c5a58d3e33": 5,
+    "t_f5de503b30f053": 2,
+    "t_f6845b85fe1637": 6,
+    "t_ff3a585f9a78ec": 8
+  }
+}
