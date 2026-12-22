@@ -18,27 +18,37 @@ pub(crate) const IRQ_NUM_MIN: u8 = 0;
 #[verus_verify]
 pub(crate) const IRQ_NUM_MAX: u8 = 255;
 
-/*/// An IRQ line with additional information that helps acknowledge the interrupt
+/// An IRQ line with additional information that helps acknowledge the interrupt
 /// on hardware.
 ///
 /// On loongarch64, it's the hardware (i.e., the extended I/O interrupt
 /// controller) that routes the interrupt to the IRQ line. Therefore, the
 /// software does not need to maintain additional information about the original
 /// hardware interrupt.
+#[verus_verify]
 pub(crate) struct HwIrqLine {
     irq_num: u8,
 }
 
+#[verus_verify]
 impl HwIrqLine {
+    #[verus_verify(dual_spec)]
+    #[verus_spec(line =>
+        ensures
+            line.irq_num() == irq_num,
+        returns Self::new(irq_num),
+    )]
     pub(super) fn new(irq_num: u8) -> Self {
         Self { irq_num }
     }
 
+    #[verus_verify(dual_spec)]
+    #[verus_spec(returns self.irq_num())]
     pub(crate) fn irq_num(&self) -> u8 {
         self.irq_num
     }
 
-    pub(crate) fn ack(&self) {
+    /*pub(crate) fn ack(&self) {
         chip::complete(self.irq_num);
-    }
-}*/
+    }*/
+}
