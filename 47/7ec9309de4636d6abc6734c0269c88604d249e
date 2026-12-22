@@ -1,0 +1,38 @@
+ostd/src/arch/x86/vm/context.rs
+  s_e4132656a035f2::t_925679d84b203a 208-215
+ostd/src/arch/x86/vm/vmx/vmcs.rs
+  s_e4132656a035f2::t_925679d84b203a 4-5,9,20,23
+verified_libs/vstd_extra/src/external/x86.rs
+  s_e4132656a035f2::t_925679d84b203a 11-24
+ostd/specs/arch/x86/vmcs.rs
+  s_e4132656a035f2::t_925679d84b203a 1-17
+ostd/src/arch/x86/vm/guest_mode.rs
+  s_e4132656a035f2::t_925679d84b203a 10-12,20
+ostd/specs/arch/x86/mod.rs
+  s_e4132656a035f2::t_925679d84b203a 35-36
+verified_libs/vstd_extra/src/external/mod.rs
+  s_e4132656a035f2::t_ae61498fadcb04 68
+verified_libs/vstd_extra/src/external/option.rs
+  s_e4132656a035f2::t_ff8f3964ddd4f4 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "477ec9309de4636d6abc6734c0269c88604d249e",
+  "prompts": {},
+  "sessions": {
+    "s_e4132656a035f2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bd6-8b0a-70d1-9f0b-13ce7eeaa6f4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3be7858e427e31": 19,
+    "t_77c322c4fe7eb9": 16,
+    "t_925679d84b203a": 16
+  }
+}
