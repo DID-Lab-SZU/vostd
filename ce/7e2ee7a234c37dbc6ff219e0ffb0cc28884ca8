@@ -1,0 +1,30 @@
+verified_libs/vstd_extra/src/external/str.rs
+  s_f51f97124bd23c::t_ae7090e6ffdb7d 15,117,119-120
+  s_f51f97124bd23c::t_614b005e66ec7c 121
+ostd/src/arch/riscv/cpu/extension.rs
+  s_f51f97124bd23c::t_ae7090e6ffdb7d 20-21,323-330,332-337,339-343,345-351,355,358-361
+  s_f51f97124bd23c::t_049a01697f8dda 338
+  s_f51f97124bd23c::t_099321a7db1a61 331,344,352-354,356-357
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "ce7e2ee7a234c37dbc6ff219e0ffb0cc28884ca8",
+  "prompts": {},
+  "sessions": {
+    "s_f51f97124bd23c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20f-9f7d-7610-b288-8aa9909a8285",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_049a01697f8dda": 6,
+    "t_ae7090e6ffdb7d": 4,
+    "t_c4c68178943503": 6,
+    "t_fa15db4eb49cb1": 6
+  }
+}
