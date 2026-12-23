@@ -1,0 +1,21 @@
+ostd/libs/linux-bzimage/builder/src/lib.rs
+  s_fab02a4090c2db::t_ae555379d950a0 43,230,251,268
+verified_libs/vstd_extra/src/external/xmas_elf.rs
+  s_fab02a4090c2db::t_4bb55f97f434f4 527-528,554-555,626-636
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "bc458a5da4ab00c22b1d4d3ef28ff7ab1d26c183",
+  "prompts": {},
+  "sessions": {
+    "s_fab02a4090c2db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1f0-165e-7ac2-9ebb-67501758e677",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  }
+}
