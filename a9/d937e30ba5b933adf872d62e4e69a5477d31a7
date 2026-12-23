@@ -1,0 +1,23 @@
+verified_libs/vstd_extra/src/external/slice.rs
+  s_f51f97124bd23c::t_7451ecae7c033e 1-3,72-87,89-115,118-123,126-127,129,132-139
+  s_f51f97124bd23c::t_3c818dd5ca6bb5 88,116-117,124-125,128,130-131,140-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "a9d937e30ba5b933adf872d62e4e69a5477d31a7",
+  "prompts": {},
+  "sessions": {
+    "s_f51f97124bd23c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a20f-9f7d-7610-b288-8aa9909a8285",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7451ecae7c033e": 11
+  }
+}
