@@ -1,0 +1,25 @@
+ostd/src/arch/riscv/cpu/extension.rs
+  s_a185319fcba944::t_26a345e353ea2e 631,649-652,654-661
+  s_a185319fcba944::t_35837a34a8c924 6,15,551-552,584-598,600-602,604-605,607-609,612-630,632-639,641,645,662-667,670-673
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "84d1545d46ed269a5da69c79298850dcc7b7b923",
+  "prompts": {},
+  "sessions": {
+    "s_a185319fcba944": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a6ca-5a4d-7453-b5f4-a6e30bdbd19d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_26a345e353ea2e": 6,
+    "t_5cbc85745ccea5": 6,
+    "t_ebbc126c04221f": 6
+  }
+}
