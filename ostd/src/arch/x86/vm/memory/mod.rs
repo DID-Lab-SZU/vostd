@@ -4,7 +4,7 @@ mod ept;
 
 pub(crate) use ept::{PageTableEntry, PagingConsts};
 
-use super::vmx::{VmxGuard, invept};
+/*use super::vmx::{VmxGuard, invept};
 use crate::{
     mm::{Frame, frame::meta::AnyFrameMeta},
     prelude::*,
@@ -29,4 +29,4 @@ impl ArchGuestPhysMemSpace {
     pub(crate) fn invalidate(&self, frames: &[RcuDrop<Frame<dyn AnyFrameMeta>>]) -> PendingIpis {
         invept::invalidate(&self.vmx_guard, frames)
     }
-}
+}*/
