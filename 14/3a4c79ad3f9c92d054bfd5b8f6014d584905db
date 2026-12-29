@@ -1,0 +1,25 @@
+ostd/src/arch/x86/vm/vmcs.rs
+  s_95c0cde7626d7c::t_80bf5e5a33e710 16,296,298-302,310-318,325,343-353,392,397,414-416,418,459-460,462-464,466-481,488-489,497,516
+ostd/src/arch/x86/vm/vmx/instructions.rs
+  s_95c0cde7626d7c::t_1f73335085556b 146,148
+ostd/src/arch/x86/vm/vmx/vmcs.rs
+  s_95c0cde7626d7c::t_90606a13b03204 119-132,138,145,147,158-159,169-180,189,204,206,226-227,237,239,242,244-245,248,250,273-274,276-277,282
+verified_libs/vstd_extra/src/external/x86.rs
+  s_95c0cde7626d7c::t_ca50bdaa6debb2 295,313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "143a4c79ad3f9c92d054bfd5b8f6014d584905db",
+  "prompts": {},
+  "sessions": {
+    "s_95c0cde7626d7c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf90-543c-78e3-9e75-306b84dcd8dc",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  }
+}
