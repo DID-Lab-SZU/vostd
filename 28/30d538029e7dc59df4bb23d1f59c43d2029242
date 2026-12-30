@@ -1,0 +1,19 @@
+Cargo.lock
+  s_ae39d008cc80ef::t_2c0bfa5a796104 794,840
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "2830d538029e7dc59df4bb23d1f59c43d2029242",
+  "prompts": {},
+  "sessions": {
+    "s_ae39d008cc80ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c4b4-cffb-7720-a13b-c50bea25bce3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "lifetruthuu <lifetruthuuu@gmail.com>"
+    }
+  }
+}
