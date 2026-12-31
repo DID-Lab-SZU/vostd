@@ -40,6 +40,11 @@ use crate::{
     }
 }*/
 
+verus! {
+
+/// Specification value of [`USER_MODIFIABLE_RFLAGS`].
+pub spec const USER_MODIFIABLE_RFLAGS_SPEC: usize = 0x5_4dd5;
+
 /// RFLAGS bits that non-privileged code may modify.
 ///
 /// This is the union of the flags that Linux allows `ptrace` and `rt_sigreturn`
@@ -48,18 +53,18 @@ use crate::{
 /// that `ptrace` may modify.
 /// Reference: <https://elixir.bootlin.com/linux/v7.1/source/arch/x86/include/asm/sighandling.h#L11-L14>.
 /// Reference: <https://elixir.bootlin.com/linux/v7.1/source/arch/x86/kernel/ptrace.c#L158-L163>.
-pub const USER_MODIFIABLE_RFLAGS: usize = (RFlags::CARRY_FLAG.bits()
-    | RFlags::PARITY_FLAG.bits()
-    | RFlags::AUXILIARY_CARRY_FLAG.bits()
-    | RFlags::ZERO_FLAG.bits()
-    | RFlags::SIGN_FLAG.bits()
-    | RFlags::TRAP_FLAG.bits()
-    | RFlags::DIRECTION_FLAG.bits()
-    | RFlags::OVERFLOW_FLAG.bits()
-    | RFlags::RESUME_FLAG.bits()
-    | RFlags::ALIGNMENT_CHECK.bits()
-    | RFlags::NESTED_TASK.bits()) as usize;
+#[verifier::when_used_as_spec(USER_MODIFIABLE_RFLAGS_SPEC)]
+pub exec const USER_MODIFIABLE_RFLAGS: usize
+    ensures
+        USER_MODIFIABLE_RFLAGS == USER_MODIFIABLE_RFLAGS_SPEC,
+{
+    (RFlags::CARRY_FLAG.bits() | RFlags::PARITY_FLAG.bits() | RFlags::AUXILIARY_CARRY_FLAG.bits()
+        | RFlags::ZERO_FLAG.bits() | RFlags::SIGN_FLAG.bits() | RFlags::TRAP_FLAG.bits()
+        | RFlags::DIRECTION_FLAG.bits() | RFlags::OVERFLOW_FLAG.bits() | RFlags::RESUME_FLAG.bits()
+        | RFlags::ALIGNMENT_CHECK.bits() | RFlags::NESTED_TASK.bits()) as usize
+}
 
+} // verus!
 /// Userspace CPU context, including general-purpose registers and exception information.
 #[repr(C)]
 #[derive(Clone, Debug, SpecAccessors)]
@@ -259,7 +264,97 @@ pub enum CpuException {
     Reserved,
 }
 
+verus! {
+
 impl CpuException {
+    pub(in crate::arch) open spec fn decode_spec(
+        trap_num: usize,
+        error_code: usize,
+        page_fault_addr: Vaddr,
+    ) -> Option<Self>
+        recommends
+            trap_num == 14 ==> (error_code & PageFaultErrorCode::all().bits()) == error_code,
+    {
+        match trap_num {
+            0 => Some(Self::DivisionError),
+            1 => Some(Self::Debug),
+            2 => Some(Self::NonMaskableInterrupt),
+            3 => Some(Self::BreakPoint),
+            4 => Some(Self::Overflow),
+            5 => Some(Self::BoundRangeExceeded),
+            6 => Some(Self::InvalidOpcode),
+            7 => Some(Self::DeviceNotAvailable),
+            8 => Some(Self::DoubleFault),
+            9 => Some(Self::CoprocessorSegmentOverrun),
+            10 => Some(Self::InvalidTss(SelectorErrorCode::from_raw_spec(error_code))),
+            11 => Some(Self::SegmentNotPresent(SelectorErrorCode::from_raw_spec(error_code))),
+            12 => Some(Self::StackSegmentFault(SelectorErrorCode::from_raw_spec(error_code))),
+            13 => Some(
+                Self::GeneralProtectionFault(
+                    if error_code == 0 {
+                        None
+                    } else {
+                        Some(SelectorErrorCode::from_raw_spec(error_code))
+                    },
+                ),
+            ),
+            14 => Some(
+                Self::PageFault(
+                    RawPageFaultInfo {
+                        error_code: PageFaultErrorCode::from_bits(error_code)->Some_0,
+                        addr: page_fault_addr,
+                    },
+                ),
+            ),
+            16 => Some(Self::X87FloatingPointException),
+            17 => Some(Self::AlignmentCheck),
+            18 => Some(Self::MachineCheck),
+            19 => Some(Self::SIMDFloatingPointException),
+            20 => Some(Self::VirtualizationException),
+            21 => Some(Self::ControlProtectionException),
+            28 => Some(Self::HypervisorInjectionException),
+            29 => Some(Self::VMMCommunicationException),
+            30 => Some(Self::SecurityException),
+            15 | 22 | 23 | 24 | 25 | 26 | 27 | 31 => Some(Self::Reserved),
+            _ => None,
+        }
+    }
+}
+
+} // verus!
+#[verus_verify]
+impl CpuException {
+    #[verus_spec(ret =>
+        requires
+            trap_num == 8 ==> error_code == 0,
+            trap_num == 14 ==> (error_code & PageFaultErrorCode::all().bits()) == error_code,
+        ensures
+            ret is Some <==> Self::is_cpu_exception(trap_num),
+            ret == Self::decode_spec(
+                trap_num,
+                error_code,
+                match ret {
+                    Some(Self::PageFault(info)) => info.addr,
+                    _ => 0,
+                },
+            ),
+            ret matches Some(Self::PageFault(info)) ==> {
+                &&& info.error_code.bits() == error_code
+                &&& info.error_code.flags_spec() == PageFaultErrorCode::flags_from_bits(error_code)
+            },
+            match ret {
+                Some(
+                    Self::InvalidTss(code)
+                    | Self::SegmentNotPresent(code)
+                    | Self::StackSegmentFault(code)
+                    | Self::GeneralProtectionFault(Some(code)),
+                ) => code@ == error_code,
+                _ => true,
+            },
+        opens_invariants none
+        no_unwind when (trap_num == 8 ==> error_code == 0)
+            && (trap_num == 14 ==> (error_code & PageFaultErrorCode::all().bits()) == error_code)
+    )]
     pub(in crate::arch) fn new(trap_num: usize, error_code: usize) -> Option<Self> {
         let exception = match trap_num {
             0 => Self::DivisionError,
@@ -342,6 +437,20 @@ pub struct SelectorErrorCode(usize);
 
 verus! {
 
+impl View for SelectorErrorCode {
+    type V = usize;
+
+    closed spec fn view(&self) -> usize {
+        self.0
+    }
+}
+
+impl SelectorErrorCode {
+    pub(in crate::arch) closed spec fn from_raw_spec(raw: usize) -> Self {
+        Self(raw)
+    }
+}
+
 impl UserContext {
     pub closed spec fn general_regs_spec(&self) -> GeneralRegs {
         self.user_context.general
@@ -412,6 +521,17 @@ impl UserContext {
     ///
     /// We only allow the setting or clearing of the bits in [`USER_MODIFIABLE_RFLAGS`].
     /// Any other bits will be ignored and will remain unchanged.
+    #[verus_spec(
+        ensures
+            final(self).rflags_spec() == ((old(self).rflags_spec() & !USER_MODIFIABLE_RFLAGS)
+                | (rflags & USER_MODIFIABLE_RFLAGS)),
+            final(self).general_regs_spec() == old(self).general_regs_spec(),
+            final(self).trap_number_spec() == old(self).trap_number_spec(),
+            final(self).trap_error_code_spec() == old(self).trap_error_code_spec(),
+            final(self).exception_spec() == old(self).exception_spec(),
+        opens_invariants none
+        no_unwind
+    )]
     pub fn set_rflags(&mut self, rflags: usize) {
         self.user_context.rflags = (self.user_context.rflags & !USER_MODIFIABLE_RFLAGS)
             | (rflags & USER_MODIFIABLE_RFLAGS);

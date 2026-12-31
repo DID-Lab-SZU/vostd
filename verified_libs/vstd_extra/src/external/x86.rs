@@ -20,7 +20,11 @@ pub use x86::{
         IA32_X2APIC_LVT_TIMER, IA32_X2APIC_SIVR, IA32_X2APIC_VERSION,
     },
 };
-use x86_64::registers::{control::Cr0Flags, model_specific::Msr};
+use x86_64::registers::{
+    control::{Cr0Flags, Cr2},
+    model_specific::Msr,
+    rflags::RFlags,
+};
 
 verus! {
 
@@ -214,6 +218,83 @@ pub assume_specification[ <Cr0Flags as BitOr>::bitor ](lhs: Cr0Flags, rhs: Cr0Fl
     Cr0Flags)
     ensures
         ret.bits() == (lhs.bits() | rhs.bits()),
+;
+
+/// [`Cr2::read_raw`](https://docs.rs/x86_64/0.15.5/x86_64/registers/control/struct.Cr2.html#method.read_raw)
+/// returns an unconstrained value.
+pub assume_specification[ Cr2::read_raw ]() -> u64
+    opens_invariants none
+    no_unwind
+;
+
+/// The `bitflags` backing field of `x86_64` 0.15.5's [`RFlags`] is private.
+#[verifier::external_type_specification]
+#[verifier::external_body]
+pub struct ExRFlags(RFlags);
+
+pub uninterp spec fn rflags_bits(flags: &RFlags) -> u64;
+
+#[verifier::when_used_as_spec(rflags_bits)]
+pub assume_specification[ RFlags::bits ](flags: &RFlags) -> u64
+    returns
+        rflags_bits(flags),
+    opens_invariants none
+    no_unwind
+;
+
+pub assume_specification[ RFlags::CARRY_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x1u64,
+;
+
+pub assume_specification[ RFlags::PARITY_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x4u64,
+;
+
+pub assume_specification[ RFlags::AUXILIARY_CARRY_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x10u64,
+;
+
+pub assume_specification[ RFlags::ZERO_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x40u64,
+;
+
+pub assume_specification[ RFlags::SIGN_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x80u64,
+;
+
+pub assume_specification[ RFlags::TRAP_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x100u64,
+;
+
+pub assume_specification[ RFlags::DIRECTION_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x400u64,
+;
+
+pub assume_specification[ RFlags::OVERFLOW_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x800u64,
+;
+
+pub assume_specification[ RFlags::NESTED_TASK ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x4000u64,
+;
+
+pub assume_specification[ RFlags::RESUME_FLAG ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x1_0000u64,
+;
+
+pub assume_specification[ RFlags::ALIGNMENT_CHECK ] -> (flags: RFlags)
+    ensures
+        flags.bits() == 0x4_0000u64,
 ;
 
 /// Opaque external wrapper for the x86_64 crate's MSR handle.
